@@ -1,4 +1,4 @@
-﻿using BeatGames.Analytics;
+using BeatGames.Analytics;
 using HarmonyLib;
 using OSCE.Analytics;
 using System;
@@ -10,14 +10,14 @@ namespace Tweaks55.HarmonyPatches {
 	[HarmonyPatch]
 	static class DisableAnalytics {
 		[HarmonyPriority(int.MaxValue)]
-		static void Prefix(AnalyticsManager analyticsManager) {
+		static void Prefix(AnalyticsManager __0) {
 			if(!Config.Instance.disableTelemetry)
 				return;
 
-			analyticsManager.SetSystemMode(AnalyticsSystemModeEnum.DISABLED);
+			__0.SetSystemMode(AnalyticsSystemModeEnum.DISABLED);
 		}
 
-		static MethodBase TargetMethod() => Resolver.GetFirstContructor(nameof(AnalyticsEventsDispatcher), "BeatGames.Analytics");
+		static MethodBase TargetMethod() => AccessTools.Constructor(typeof(AnalyticsEventsDispatcher), new[] { typeof(AnalyticsManager), typeof(string) });
 		static Exception Cleanup(Exception ex) => Plugin.PatchFailed(ex);
 	}
 }

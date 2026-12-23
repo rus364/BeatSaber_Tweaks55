@@ -1,4 +1,4 @@
-﻿using HarmonyLib;
+using HarmonyLib;
 using System;
 using System.Reflection;
 using System.Threading.Tasks;
@@ -15,7 +15,7 @@ namespace Tweaks55.HarmonyPatches {
 			__instance.Complete();
 		}
 
-		static MethodBase TargetMethod() => Resolver.GetMethod(nameof(HealthWarningViewController), nameof(HealthWarningViewController.DidActivate));
+		static MethodBase TargetMethod() => Resolver.GetMethod(nameof(HealthWarningViewController), "DidActivate");
 		static Exception Cleanup(Exception ex) => Plugin.PatchFailed(ex);
 	}
 }
