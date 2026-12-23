@@ -1,3 +1,6 @@
+> [!NOTE]
+> **Beat Saber PC 1.47.0 compatibility** is available on the [compat/bs-1.47.0 branch](https://github.com/rus364/BeatSaber_Tweaks55/tree/compat/bs-1.47.0) of this fork. The game loaded the patches during a desktop startup test. Individual tweaks still need in-game testing.
+
 # BeatSaber_Tweaks55
 A collection of various tweaks which by themselves are to simple for their own designated mods
 
